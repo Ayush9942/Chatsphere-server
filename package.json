@@ -4,6 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js",
+    "build": "node --check server.js && node --input-type=module -e \"import fs from 'node:fs'; await import('data:text/javascript;base64,' + Buffer.from(fs.readFileSync('src/index.js','utf8')).toString('base64'));\"",
+    "lint": "node --check server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
